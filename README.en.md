@@ -14,9 +14,9 @@ expansion, so the model works on a functional descriptor rather than hand-picked
 band powers. A pooled trace-variogram, estimated with great-circle distances
 between electrodes and selected by the corrected Akaike information criterion
 (AICc), yields a spatial-attention bias `B_spatial` that is added to the
-attention scores. The same geostatistical analysis then serves as an
-interpretability layer, relating attention to spatial coherence across the scalp
-(Mantel test and channel-level concordance).
+attention scores. That same geostatistical analysis is then reused as an
+interpretability layer and relates attention to spatial coherence across the
+scalp (Mantel test and channel-level concordance).
 
 ## Notebooks
 
@@ -28,6 +28,17 @@ interpretability layer, relating attention to spatial coherence across the scalp
 Both notebooks are written for Google Colab (they mount Google Drive and read the
 dataset from it). They run unchanged on a local Jupyter environment once the
 `BASE_DIR` path is pointed at a local copy of the data.
+
+### Multi-task comparison (Step 15)
+
+The Transformer notebook includes an extra step (**Step 15**) that evaluates the
+model on the two official CAUEEG tasks — Abnormal (normal vs. impaired) and
+Dementia (CN/MCI/DEM, with an ordinal CORAL head) — using one shared backbone and
+two heads, while keeping the geostatistical spatial attention. It also compares
+the proposed architecture against five PSD-native alternatives (no spatial bias, a
+1D-CNN front-end with and without attention, a 2D-CNN, and an MLP) under the same
+protocol. The results table and figure are in `paper/` (`step15_results.tex`,
+`fig_mtcompare.pdf`).
 
 ## Data
 

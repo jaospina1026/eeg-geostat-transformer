@@ -11,14 +11,15 @@ authors:
   - family-names: "Jaramillo Jimenez"
     given-names: "Alberto"
     orcid: "https://orcid.org/0000-0001-5374-6410"
-  - family-names: "Velandia Fajardo"
-    given-names: "Natali Johana"
   - family-names: "Nunez V."
     given-names: "Juan M."
     orcid: "https://orcid.org/0000-0002-3165-6200"
   - family-names: "De la Prieta"
     given-names: "Fernando"
     orcid: "https://orcid.org/0000-0002-8239-5020"
+  - family-names: "Giraldo Henao"
+    given-names: "Ramon"
+    orcid: "https://orcid.org/0000-0003-3010-169X"
 license: MIT
 year: 2026
 preferred-citation:
@@ -31,12 +32,12 @@ preferred-citation:
       given-names: "Jesus Alfonso"
     - family-names: "Jaramillo Jimenez"
       given-names: "Alberto"
-    - family-names: "Velandia Fajardo"
-      given-names: "Natali Johana"
     - family-names: "Nunez V."
       given-names: "Juan M."
     - family-names: "De la Prieta"
       given-names: "Fernando"
+    - family-names: "Giraldo Henao"
+      given-names: "Ramon"
   journal: "IEEE Access"
   year: 2026
   notes: "Under review."

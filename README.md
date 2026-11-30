@@ -18,9 +18,9 @@ un descriptor funcional en lugar de potencias por banda calculadas a mano. Un
 trace-variograma conjunto, estimado con distancias de círculo máximo entre
 electrodos y seleccionado por el criterio de información de Akaike corregido
 (AICc), genera un sesgo de atención espacial `B_spatial` que se suma a los
-puntajes de atención. El mismo análisis geoestadístico funciona después como
-capa de interpretabilidad: relaciona la atención con la coherencia espacial sobre
-el cuero cabelludo (test de Mantel y concordancia a nivel de canal).
+puntajes de atención. Ese mismo análisis geoestadístico se reutiliza después
+como capa de interpretabilidad y relaciona la atención con la coherencia
+espacial sobre el cuero cabelludo (test de Mantel y concordancia por canal).
 
 ## Notebooks
 
@@ -32,6 +32,17 @@ el cuero cabelludo (test de Mantel y concordancia a nivel de canal).
 Ambos notebooks están pensados para Google Colab (montan Google Drive y leen el
 dataset desde ahí). Corren sin cambios en un Jupyter local una vez que `BASE_DIR`
 apunta a una copia local de los datos.
+
+### Comparación multi-tarea (Step 15)
+
+El notebook del Transformer incluye un paso adicional (**Step 15**) que evalúa el
+modelo en las dos tareas oficiales de CAUEEG —Abnormal (normal vs. deteriorado) y
+Dementia (CN/MCI/DEM, con una cabeza ordinal CORAL)— con un backbone compartido y
+dos cabezas, manteniendo la atención espacial geoestadística. Compara además la
+arquitectura propuesta contra cinco alternativas PSD-nativas (sin sesgo espacial,
+front-end 1D-CNN con y sin atención, 2D-CNN y un MLP) bajo el mismo protocolo. La
+tabla y la figura de resultados están en `paper/` (`step15_results.tex`,
+`fig_mtcompare.pdf`).
 
 ## Módulos reutilizables
 

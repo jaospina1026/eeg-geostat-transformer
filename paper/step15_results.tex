@@ -1,0 +1,48 @@
+% ======================================================================
+% Tabla comparativa multi-tarea (Paso 15) — pegar en el artículo/suplemento.
+% Requiere \usepackage{booktabs}.
+% ======================================================================
+\begin{table}[!t]
+\caption{Comparison of six architectures trained under an identical
+patient-grouped protocol (5-fold, three-model ensemble, TTA) on the two
+CAUEEG tasks: Abnormal (normal vs.\ impaired) and Dementia (CN/MCI/DEM, with
+an ordinal CORAL head). Mean $\pm$ s.d.\ across folds; best per column in bold.}
+\label{tab:mtcompare}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{1}{c}{Abnormal} & \multicolumn{3}{c}{Dementia (3-class)} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Architecture & AUC & macro-AUC & CN--MCI & MCI--DEM \\
+\midrule
+PSD-functional Transformer (proposed) & \textbf{0.845}$\pm$0.013 & \textbf{0.783}$\pm$0.008 & \textbf{0.786} & \textbf{0.746} \\
+\quad w/o spatial bias                & 0.844$\pm$0.014 & 0.781$\pm$0.009 & 0.783 & 0.741 \\
+1D-CNN front-end + spatial attention  & 0.836$\pm$0.011 & 0.778$\pm$0.012 & 0.785 & 0.718 \\
+1D-CNN (per-channel)                  & 0.833$\pm$0.021 & 0.768$\pm$0.014 & 0.783 & 0.709 \\
+2D-CNN (channel$\times$frequency)     & 0.826$\pm$0.025 & 0.759$\pm$0.018 & 0.775 & 0.690 \\
+MLP (flattened PSD)                   & 0.806$\pm$0.024 & 0.754$\pm$0.014 & 0.745 & 0.726 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------
+% Párrafo de resultados (borrador, estilo editor científico)
+% ----------------------------------------------------------------------
+% We evaluated the proposed model against five alternative architectures on the
+% two CAUEEG tasks under one protocol (Table~\ref{tab:mtcompare}). On the
+% Abnormal task the proposed PSD-functional Transformer reaches an AUC of
+% $0.845\pm0.013$, the highest of the six, and on the Dementia task it reaches a
+% macro-AUC of $0.783\pm0.008$ together with the best pairwise AUCs for CN--MCI
+% ($0.786$) and MCI--DEM ($0.746$). Removing the geostatistical spatial bias
+% leaves these figures unchanged ($0.844$ Abnormal AUC), which is consistent with
+% the equivalence test and confirms that the bias contributes interpretability
+% rather than accuracy. Replacing the penalized B-spline descriptor with a learned
+% 1D- or 2D-convolutional front-end on the power spectral density does not improve
+% performance and slightly lowers it ($0.836$ and $0.826$), so the functional
+% representation is at least as informative as a learned one. The gap to the
+% plain multilayer perceptron ($0.806$) is the only difference that exceeds the
+% fold-to-fold variability. Across all six architectures the CN--MCI contrast
+% stays close to $0.78$, which places the remaining difficulty in the early
+% CN--MCI boundary rather than in the choice of architecture.
