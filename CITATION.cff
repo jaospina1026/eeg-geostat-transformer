@@ -24,7 +24,7 @@ license: MIT
 year: 2026
 preferred-citation:
   type: article
-  title: "Spatially Interpretable Transformer Learning for EEG-Based Cognitive Decline Assessment Through Functional Geostatistical Biomarkers"
+  title: "Spatially Interpretable Transformer for EEG-Based Cognitive Decline Assessment with Functional Geostatistical Biomarkers"
   authors:
     - family-names: "Ospina-Galindez"
       given-names: "Johann Alexis"

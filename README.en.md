@@ -1,7 +1,7 @@
 # Spatially Interpretable Transformer for EEG-Based Cognitive Decline Assessment
 
-Code for the study *"Spatially Interpretable Transformer Learning for EEG-Based
-Cognitive Decline Assessment Through Functional Geostatistical Biomarkers."*
+Code for the study *"Spatially Interpretable Transformer for EEG-Based
+Cognitive Decline Assessment with Functional Geostatistical Biomarkers."*
 The repository holds the two Colab notebooks behind the paper: the functional
 geostatistics analysis that produces the spatial prior and the biomarkers, and
 the PSD-functional Transformer that uses that prior as a spatial-attention bias.
